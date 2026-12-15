@@ -18,7 +18,9 @@ client_name_to_id(
 \item{workspace_id}{workspace id}
 }
 \value{
-the client id
+the client id. A client named exactly \code{name} wins; without one,
+the clients whose name differs only by case or surrounding spaces are
+returned, so that "ATIH" finds "atih" instead of creating a second client.
 }
 \description{
 return client id from client name

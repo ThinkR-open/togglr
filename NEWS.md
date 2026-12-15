@@ -1,3 +1,15 @@
+# togglr (development version)
+
+* `toggl_create_project()` and `get_project_id(create = TRUE)` accept the
+  `color` of the API v8, an index of the Toggl palette (`2`), and send its hex
+  code: the API v9 silently ignored the index, and the project took the
+  default blue. The new `toggl_color()` does the conversion and refuses any
+  other value before the request.
+* `client_name_to_id()`, and so `toggl_create_project()`, find an existing
+  client whose name differs only by case or surrounding spaces when no client
+  has the exact name, instead of creating a second client ("ATIH" next to
+  "atih").
+
 # togglr 1.0.0
 
 ## Breaking changes

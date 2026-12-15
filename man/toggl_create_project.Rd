@@ -26,7 +26,8 @@ created; \code{NULL} or \code{""} for no client}
 
 \item{private}{whether project is accessible for only project users or for all workspace users (boolean, default false)}
 
-\item{color}{color of the project, as a hex code (e.g. "#06aaf5")}
+\item{color}{color of the project, as a hex code (e.g. "#06aaf5"), or as
+the index (0 to 14) of a color of the Toggl palette, see \code{\link[=toggl_color]{toggl_color()}}}
 
 \item{active}{boolean set project as active, TRUE by default}
 }

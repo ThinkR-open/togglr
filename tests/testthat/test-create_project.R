@@ -54,6 +54,48 @@ test_that("private, color and active are sent in the v9 format (#55)", {
   expect_null(b$project) # ancien corps imbrique v8
 })
 
+test_that("a palette index is sent as its hex code, not dropped", {
+  api <- local_project_api()
+  toggl_create_project("p", api_token = "t", workspace_id = 1, color = 2)
+  expect_equal(api$body()$color, "#d94182")
+  toggl_create_project("p", api_token = "t", workspace_id = 1, color = 0)
+  expect_equal(api$body()$color, "#0b83d9")
+})
+
+test_that("an invalid color fails before the project is created", {
+  api <- local_project_api()
+  expect_error(toggl_create_project("p", api_token = "t", workspace_id = 1, color = 99),
+               "palette index")
+  expect_equal(api$n(), 0)
+})
+
+test_that("client_name_to_id prefers the exact name, then ignores case and spaces", {
+  local_mocked_bindings(
+    get_all_client_info = function(...) {
+      dplyr::tibble(id = c(1L, 2L, 3L), name = c("atih", "ATIH", "Engie "))
+    }
+  )
+  expect_equal(client_name_to_id("ATIH", api_token = "t", workspace_id = 1), 2L)
+  expect_equal(client_name_to_id("atih", api_token = "t", workspace_id = 1), 1L)
+  expect_equal(client_name_to_id("Atih", api_token = "t", workspace_id = 1), c(1L, 2L))
+  expect_equal(client_name_to_id("ENGIE", api_token = "t", workspace_id = 1), 3L)
+  expect_length(client_name_to_id("acme", api_token = "t", workspace_id = 1), 0)
+})
+
+test_that("an existing client spelled with another case is reused, not created", {
+  real_client_name_to_id <- client_name_to_id
+  api <- local_project_api()
+  local_mocked_bindings(
+    get_all_client_info = function(...) {
+      dplyr::tibble(id = 5L, name = "atih")
+    },
+    client_name_to_id = real_client_name_to_id
+  )
+  toggl_create_project("p", api_token = "t", workspace_id = 1, client = "ATIH")
+  expect_length(api$created(), 0)
+  expect_equal(api$body()$client_id, 5L)
+})
+
 test_that("an existing project is not created again (#55)", {
   api <- local_project_api()
   local_mocked_bindings(get_project_id = function(...) 12L)

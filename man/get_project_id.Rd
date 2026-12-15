@@ -24,7 +24,8 @@ get_project_id(
 
 \item{workspace_id}{workspace id}
 
-\item{color}{id of the color selected for the project}
+\item{color}{color of the project, as a hex code or as a palette index,
+see \code{\link[=toggl_color]{toggl_color()}}}
 }
 \value{
 the id of the project, or \code{NULL} when it does not exist (and is not created)
