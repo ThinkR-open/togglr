@@ -24,3 +24,11 @@ test_that("anything else is refused before any request", {
   expect_error(toggl_color(NA), "single hex code")
   expect_error(toggl_color(c(1, 2)), "single hex code")
 })
+
+test_that("only character and numeric values are read as an index", {
+  expect_error(toggl_color(factor("2")), "not a factor")
+  expect_error(toggl_color(TRUE), "not a logical")
+  expect_error(toggl_color(2+0i), "not a complex")
+  expect_error(toggl_color(as.Date(3)), "not a Date")
+  expect_error(toggl_color(list(2)), "not a list")
+})

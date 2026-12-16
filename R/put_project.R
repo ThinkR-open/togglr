@@ -36,7 +36,10 @@ toggl_create_project <- function(
     warning("the project " ,project_name," already exist")
     
   }else{
-    
+
+    # couleur validee avant tout appel qui ecrit dans Toggl
+    color <- toggl_color(color)
+
     # client : existant -> son id ; inconnu -> cree une seule fois ; NULL / "" -> aucun
     client_id <- NULL
     if (!is.null(client) && nzchar(client)) {
@@ -50,7 +53,7 @@ toggl_create_project <- function(
 
     # corps au format v9 (champs a plat)
     info <- list(name = project_name, active = active, is_private = private,
-                 color = toggl_color(color), client_id = client_id)
+                 color = color, client_id = client_id)
     info <- info[!vapply(info, is.null, logical(1))]
 
     id <- toggl_request("POST",
