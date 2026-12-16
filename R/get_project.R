@@ -6,7 +6,8 @@
 #' @param client client name
 #' @param api_token the toggl api token
 #' @param workspace_id workspace id
-#' @param color id of the color selected for the project
+#' @param color color of the project, as a hex code or as a palette index,
+#'   see [toggl_color()]
 #'
 #' @importFrom httr GET authenticate content
 #' @importFrom dplyr bind_rows filter

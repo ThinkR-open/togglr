@@ -7,7 +7,8 @@
 #'   created; `NULL` or `""` for no client
 #' @param api_token the toggl api token
 #' @param private whether project is accessible for only project users or for all workspace users (boolean, default false)
-#' @param color color of the project, as a hex code (e.g. "#06aaf5")
+#' @param color color of the project, as a hex code (e.g. "#06aaf5"), or as
+#'   the index (0 to 14) of a color of the Toggl palette, see [toggl_color()]
 #' @param active boolean set project as active, TRUE by default
 #'
 #' @description  create a project
@@ -49,7 +50,7 @@ toggl_create_project <- function(
 
     # corps au format v9 (champs a plat)
     info <- list(name = project_name, active = active, is_private = private,
-                 color = color, client_id = client_id)
+                 color = toggl_color(color), client_id = client_id)
     info <- info[!vapply(info, is.null, logical(1))]
 
     id <- toggl_request("POST",

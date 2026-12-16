@@ -57,15 +57,20 @@ get_all_client_info <- function(api_token=get_toggl_api_token(),workspace_id = g
 #' @param workspace_id workspace id
 #' @importFrom assertthat assert_that is.string
 #' @importFrom dplyr filter pull
-#' @return the client id
+#' @return the client id. A client named exactly `name` wins; without one,
+#'   the clients whose name differs only by case or surrounding spaces are
+#'   returned, so that "ATIH" finds "atih" instead of creating a second client.
 #' @export
 #'
 client_name_to_id <- function(name, api_token = get_toggl_api_token(),
                               workspace_id = get_workspace_id(api_token)) {
   assertthat::assert_that(is.string(name))
-  get_all_client_info(api_token = api_token, workspace_id = workspace_id) %>%
-    filter(name == !!name) %>%
-    pull("id")
+  clients <- get_all_client_info(api_token = api_token, workspace_id = workspace_id)
+  exact <- clients$id[clients$name == name]
+  if (length(exact) > 0) {
+    return(exact)
+  }
+  clients$id[tolower(trimws(clients$name)) == tolower(trimws(name))]
 }
 #' client_id_to_name
 #' 
