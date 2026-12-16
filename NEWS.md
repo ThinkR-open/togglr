@@ -9,6 +9,10 @@
   client whose name differs only by case or surrounding spaces when no client
   has the exact name, instead of creating a second client ("ATIH" next to
   "atih").
+* `toggl_color()` refuses a factor, a logical, a complex or a date instead of
+  converting it to a palette index: `factor("2")` gave the color of index 1.
+* `toggl_create_project()` checks `color` before it looks up or creates the
+  client, so an invalid color no longer leaves a new client behind.
 
 # togglr 1.0.0
 

@@ -69,6 +69,15 @@ test_that("an invalid color fails before the project is created", {
   expect_equal(api$n(), 0)
 })
 
+test_that("an invalid color fails before an unknown client is created", {
+  api <- local_project_api()
+  expect_error(toggl_create_project("p", api_token = "t", workspace_id = 1,
+                                    client = "newco", color = 99),
+               "palette index")
+  expect_length(api$created(), 0)
+  expect_equal(api$n(), 0)
+})
+
 test_that("client_name_to_id prefers the exact name, then ignores case and spaces", {
   local_mocked_bindings(
     get_all_client_info = function(...) {

@@ -24,6 +24,10 @@ toggl_color <- function(color) {
     stop("`color` must be a single hex code or palette index, not ",
          deparse(color), call. = FALSE)
   }
+  if (!is.character(color) && !is.numeric(color)) {
+    stop("`color` must be a hex code or a palette index, not a ",
+         class(color)[1], call. = FALSE)
+  }
   if (is.character(color) && grepl("^#[0-9a-fA-F]{6}$", x = color)) {
     return(tolower(color))
   }
